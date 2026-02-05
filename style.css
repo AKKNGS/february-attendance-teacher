@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanuman:wght@300;400;700&display=swap');
+
+body {
+    font-family: 'Hanuman', serif;
+}
+
+.nav-link {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #a5b4fc;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    background: #312e81;
+    color: white;
+}
+
+.nav-link.active {
+    background: #4338ca;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard - កម្ពុជា</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-72 bg-indigo-950 text-white flex flex-col shadow-2xl">
+            <div class="p-8 flex flex-col items-center border-b border-indigo-900">
+                <img src="logo.png" alt="Logo" class="w-28 h-28 rounded-full border-4 border-yellow-400 shadow-xl mb-4 object-cover">
+                <h1 class="text-xl font-bold text-center leading-relaxed">ប្រព័ន្ធគ្រប់គ្រងវត្តមាន</h1>
+            </div>
+            <nav class="flex-1 p-4 space-y-2 mt-4">
+                <a href="#" class="nav-link active">ផ្ទាំងគ្រប់គ្រង</a>
+                <a href="#" class="nav-link">បញ្ជីបុគ្គលិក</a>
+                <a href="#" class="nav-link">របាយការណ៍</a>
+            </nav>
+            <div class="p-4 text-xs text-center text-indigo-400">© 2026 HR Management System</div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-y-auto">
+            <header class="bg-white border-b p-6 flex justify-between items-center sticky top-0 z-10">
+                <h2 class="text-2xl font-bold text-indigo-900">ទិដ្ឋភាពទូទៅ</h2>
+                <div class="flex gap-4 items-center">
+                    <label for="dateFilter" class="font-medium text-slate-600">ជ្រើសរើសថ្ងៃ:</label>
+                    <input type="date" id="dateFilter" class="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none shadow-sm">
+                </div>
+            </header>
+
+            <div class="p-8 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="summaryStats">
+                    </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-bold">កំណត់ត្រាវត្តមានប្រចាំថ្ងៃ</h3>
+                            <button onclick="fetchData()" class="text-indigo-600 hover:text-indigo-800 text-sm font-bold">ធ្វើបច្ចុប្បន្នភាព</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-slate-50 border-b">
+                                    <tr>
+                                        <th class="p-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">បុគ្គលិក</th>
+                                        <th class="p-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">តួនាទី</th>
+                                        <th class="p-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">ម៉ោងចូល/ចេញ</th>
+                                        <th class="p-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">ស្ថានភាព</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTable" class="divide-y">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border p-6 flex flex-col items-center">
+                        <h3 class="text-lg font-bold mb-6 self-start">ស្ថិតិវត្តមានសរុប</h3>
+                        <div class="w-full relative">
+                            <canvas id="attendanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
